@@ -72,12 +72,12 @@ export function QuizFilter({
           <div>
             <p className="mb-1.5 text-sm font-bold text-amber-700">Courses</p>
             {courses.length > 0 && (
-              <ul className="mb-1.5 list-disc space-y-1.5 pl-4 marker:text-amber-500">
+              <ul className="mb-1.5 list-disc space-y-1 pl-4 text-sm leading-tight marker:text-amber-500">
                 {courses.slice(0, MAX_COURSES).map((course) => (
                   <li key={course.slug}>
                     <Link
                       to={`/courses/${encodeURIComponent(course.slug)}`}
-                      className="break-words text-sm text-gray-700 hover:text-amber-700 hover:underline"
+                      className="break-words text-gray-700 hover:text-amber-700 hover:underline"
                     >
                       {course.name}
                     </Link>
