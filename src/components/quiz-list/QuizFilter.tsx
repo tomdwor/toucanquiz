@@ -5,7 +5,7 @@ import { TagBadge } from '../shared/TagBadge'
 import { langName } from '../../utils/langName'
 
 const MAX_COURSES = 10
-const MAX_TAGS = 16
+const MAX_TAGS = 10
 
 interface QuizFilterProps {
   nameQuery: string
