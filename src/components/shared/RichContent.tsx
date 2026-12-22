@@ -9,10 +9,14 @@ import type { ExtraProps } from 'react-markdown'
 import type { Element } from 'hast'
 import { MermaidChart } from './MermaidChart'
 import { SmilesChart } from './SmilesChart'
+import { Zoomable } from './Zoomable'
+import { ZoomContext } from '../../context/ZoomContext'
 
 interface RichContentProps {
   content: string
   className?: string
+  /** Set to false when rendered inside a link or other clickable element */
+  zoomable?: boolean
 }
 
 type CodeProps = React.ClassAttributes<HTMLElement> &
@@ -55,20 +59,52 @@ function CodeBlock({ node, className, children, ...props }: CodeProps) {
   )
 }
 
+function ContentImage({ src, alt = '', title }: React.ImgHTMLAttributes<HTMLImageElement>) {
+  return (
+    <Zoomable
+      label={alt || 'Image'}
+      className="inline-block max-w-full"
+      renderFull={(actualSize) => (
+        <img
+          src={src}
+          alt={alt}
+          className={actualSize ? 'max-w-none' : 'max-h-[calc(100vh-7rem)] max-w-[calc(100vw-2rem)]'}
+        />
+      )}
+    >
+      <img src={src} alt={alt} title={title} />
+    </Zoomable>
+  )
+}
+
+/** Content inside a link is not zoomable, so that clicking it follows the link */
+function ContentLink({ node, ...props }: React.ComponentProps<'a'> & ExtraProps) {
+  void node // hast node, must not reach the DOM
+  return (
+    <ZoomContext.Provider value={false}>
+      <a {...props} />
+    </ZoomContext.Provider>
+  )
+}
+
 const components: Components = {
+  a: ContentLink,
+  img: ContentImage,
   code: CodeBlock as Components['code'],
 }
 
-export function RichContent({ content, className = '' }: RichContentProps) {
+export function RichContent({ content, className = '', zoomable = true }: RichContentProps) {
   return (
     <div className={`rich-content ${className}`}>
-      <ReactMarkdown
-        remarkPlugins={[remarkMath, remarkGfm]}
-        rehypePlugins={[rehypeKatex, [rehypeHighlight, { plainText: ['mermaid', 'smiles'] }]]}
-        components={components}
-      >
-        {content}
-      </ReactMarkdown>
+      <ZoomContext.Provider value={zoomable}>
+        <ReactMarkdown
+          remarkPlugins={[remarkMath, remarkGfm]}
+          rehypePlugins={[rehypeKatex, [rehypeHighlight, { plainText: ['mermaid', 'smiles'] }]]}
+          components={components}
+        >
+          {content}
+        </ReactMarkdown>
+      </ZoomContext.Provider>
     </div>
   )
 }

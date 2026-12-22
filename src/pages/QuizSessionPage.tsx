@@ -196,7 +196,7 @@ export function QuizSessionPage() {
   }
 
   return (
-    <PageContainer className="max-w-2xl">
+    <PageContainer>
       {/* Escape / quit confirmation dialog */}
       {showEscapeConfirm && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4">

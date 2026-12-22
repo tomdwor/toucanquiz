@@ -132,7 +132,7 @@ export function HomePage() {
           </aside>
 
           {/* Main content */}
-          <div className="flex-1">
+          <div className="min-w-0 flex-1">
             <div className="mb-4 flex items-center justify-between gap-3">
               <p className="text-sm text-gray-500">
                 {filtered.length} quiz{filtered.length !== 1 ? 'zes' : ''}

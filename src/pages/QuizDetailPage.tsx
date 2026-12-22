@@ -74,7 +74,7 @@ export function QuizDetailPage() {
       {error && <ErrorMessage message={error} onRetry={load} />}
 
       {quiz && !loading && (
-        <div className="mx-auto max-w-2xl">
+        <div>
           <div className="mb-6 flex flex-wrap items-start justify-between gap-3">
             <div>
               <h1 className="mb-1 text-2xl font-bold text-gray-900 sm:text-3xl">{quiz.name}</h1>

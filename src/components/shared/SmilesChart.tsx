@@ -1,12 +1,19 @@
 import { useEffect, useRef, useState } from 'react'
+import { Zoomable } from './Zoomable'
 
 interface SmilesChartProps {
   source: string
 }
 
-export function SmilesChart({ source }: SmilesChartProps) {
+interface StructureCanvasProps extends SmilesChartProps {
+  width: number
+  height: number
+  className: string
+  onError?: (message: string) => void
+}
+
+function StructureCanvas({ source, width, height, className, onError }: StructureCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
-  const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
     let cancelled = false
@@ -14,7 +21,7 @@ export function SmilesChart({ source }: SmilesChartProps) {
     async function render() {
       try {
         const SmilesDrawer = (await import('smiles-drawer')).default
-        const drawer = new SmilesDrawer.Drawer({ width: 400, height: 300, bondThickness: 1.0 })
+        const drawer = new SmilesDrawer.Drawer({ width, height, bondThickness: 1.0 })
         SmilesDrawer.parse(
           source.trim(),
           (tree) => {
@@ -23,12 +30,12 @@ export function SmilesChart({ source }: SmilesChartProps) {
             }
           },
           (msg) => {
-            if (!cancelled) setError(msg)
+            if (!cancelled) onError?.(msg)
           }
         )
       } catch (err) {
         if (!cancelled) {
-          setError(err instanceof Error ? err.message : 'Failed to render structure')
+          onError?.(err instanceof Error ? err.message : 'Failed to render structure')
         }
       }
     }
@@ -37,7 +44,13 @@ export function SmilesChart({ source }: SmilesChartProps) {
     return () => {
       cancelled = true
     }
-  }, [source])
+  }, [source, width, height, onError])
+
+  return <canvas ref={canvasRef} className={className} />
+}
+
+export function SmilesChart({ source }: SmilesChartProps) {
+  const [error, setError] = useState<string | null>(null)
 
   if (error) {
     return (
@@ -49,8 +62,19 @@ export function SmilesChart({ source }: SmilesChartProps) {
   }
 
   return (
-    <div className="my-4 flex justify-center rounded border border-gray-200 bg-white p-4">
-      <canvas ref={canvasRef} />
-    </div>
+    <Zoomable
+      label="Chemical structure"
+      className="my-4 flex justify-center rounded border border-gray-200 bg-white p-4"
+      renderFull={(actualSize) => (
+        <StructureCanvas
+          source={source}
+          width={1600}
+          height={1200}
+          className={actualSize ? '' : 'max-h-[calc(100vh-7rem)] max-w-[calc(100vw-2rem)]'}
+        />
+      )}
+    >
+      <StructureCanvas source={source} width={400} height={300} className="max-w-full" onError={setError} />
+    </Zoomable>
   )
 }

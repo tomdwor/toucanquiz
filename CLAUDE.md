@@ -45,6 +45,8 @@ Supported content features (usable in all text fields):
 - **Code** — inline `` `code` `` and fenced blocks ` ```python ` with syntax highlighting (via `rehype-highlight` + highlight.js github theme imported in `src/styles/index.css`)
 - **Mermaid diagrams** — fenced ` ```mermaid ` blocks (lazy-loaded)
 
+Images, Mermaid diagrams and SMILES structures open in a full-screen viewer on click (`Zoomable.tsx`). Pass `zoomable={false}` to `RichContent` when it is rendered inside a link (as in `QuizCard`).
+
 ### Keyboard navigation
 
 `src/hooks/useKeyboardNav.ts` — window-level keydown listener attached in `QuizSessionPage`. Arrow keys move focus between choices (tracked as index, not DOM focus). `Space` selects, `Enter` confirms/advances. Suspended for `text` question type.

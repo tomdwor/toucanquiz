@@ -46,7 +46,7 @@ export function QuizCard({ quiz }: QuizCardProps) {
 
       {quiz.description && (
         <div className="mb-3 line-clamp-2 text-sm text-gray-600">
-          <RichContent content={quiz.description} />
+          <RichContent content={quiz.description} zoomable={false} />
         </div>
       )}
 

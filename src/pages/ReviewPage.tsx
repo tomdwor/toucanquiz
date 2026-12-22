@@ -44,7 +44,7 @@ export function ReviewPage() {
   if (!session || !score) return null
 
   return (
-    <PageContainer className="max-w-3xl">
+    <PageContainer>
       <div className="mb-4">
         <Link to="/" className="text-sm text-amber-600 hover:underline">
           ← Back to quizzes

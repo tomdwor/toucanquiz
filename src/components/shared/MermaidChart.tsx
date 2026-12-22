@@ -1,12 +1,22 @@
-import { useEffect, useId, useRef, useState } from 'react'
+import { useEffect, useId, useState, type CSSProperties } from 'react'
+import { Zoomable } from './Zoomable'
 
 interface MermaidChartProps {
   source: string
 }
 
+/** CSS widths for the full-screen viewer, based on the diagram's own size (SVG viewBox) */
+function viewerWidths(svg: string) {
+  const match = svg.match(/viewBox="[-\d.]+[ ,]+[-\d.]+[ ,]+([\d.]+)[ ,]+([\d.]+)"/)
+  const width = Number(match?.[1]) || 4
+  const height = Number(match?.[2]) || 3
+  const fit = `min(100vw - 4rem, (100vh - 9rem) * ${width / height})`
+  return { fit, enlarged: `max(${width * 2}px, 1.5 * ${fit})` }
+}
+
 export function MermaidChart({ source }: MermaidChartProps) {
   const id = useId().replace(/:/g, '-')
-  const containerRef = useRef<HTMLDivElement>(null)
+  const [svg, setSvg] = useState('')
   const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
@@ -18,9 +28,7 @@ export function MermaidChart({ source }: MermaidChartProps) {
         mermaid.initialize({ startOnLoad: false, theme: 'neutral' })
 
         const { svg } = await mermaid.render(`mermaid-${id}`, source)
-        if (!cancelled && containerRef.current) {
-          containerRef.current.innerHTML = svg
-        }
+        if (!cancelled) setSvg(svg)
       } catch (err) {
         if (!cancelled) {
           setError(err instanceof Error ? err.message : 'Failed to render diagram')
@@ -44,9 +52,21 @@ export function MermaidChart({ source }: MermaidChartProps) {
   }
 
   return (
-    <div
-      ref={containerRef}
-      className="my-4 overflow-x-auto rounded border border-gray-200 bg-gray-50 p-4 [&_svg]:mx-auto [&_svg]:max-w-full"
-    />
+    <Zoomable
+      label="Diagram"
+      className="my-4 block overflow-x-auto rounded border border-gray-200 bg-gray-50 p-4 [&_svg]:mx-auto [&_svg]:max-w-full"
+      renderFull={(actualSize) => {
+        const widths = viewerWidths(svg)
+        return (
+          <span
+            className="block p-4 [&_svg]:!h-auto [&_svg]:!w-[calc(var(--zoom-width))] [&_svg]:!max-w-none"
+            style={{ '--zoom-width': actualSize ? widths.enlarged : widths.fit } as CSSProperties}
+            dangerouslySetInnerHTML={{ __html: svg }}
+          />
+        )
+      }}
+    >
+      <span className="block" dangerouslySetInnerHTML={{ __html: svg }} />
+    </Zoomable>
   )
 }
