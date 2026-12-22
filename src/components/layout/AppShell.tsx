@@ -26,7 +26,7 @@ export function AppShell({ children }: AppShellProps) {
                 key={to}
                 to={to}
                 aria-current={active ? 'page' : undefined}
-                className={`rounded-lg px-3 py-1.5 text-sm font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-amber-500 ${
+                className={`rounded-lg px-3 py-1.5 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 ${
                   active
                     ? 'bg-stone-700 text-amber-300'
                     : 'text-stone-300 hover:bg-stone-800 hover:text-white'
