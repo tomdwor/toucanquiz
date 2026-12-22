@@ -22,6 +22,8 @@ export interface QuizSession {
   mode: QuizMode
   pass_threshold: number
   questions: SessionQuestion[]
+  /** Size of the full quiz pool; larger than `questions` when a question_limit applied */
+  total_questions: number
   current_index: number
   answers: Record<string, SessionAnswer>
   status: SessionStatus

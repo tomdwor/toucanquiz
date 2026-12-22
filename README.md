@@ -238,6 +238,7 @@ The first `# Heading` in a document is used as its display title on the viewer p
 ### Practice mode
 - Correct answer and explanation shown after each question
 - Full review page at the end (filter: all / correct / incorrect)
+- "Retry same questions" on the review page repeats the same subset in a new order (only when `question_limit` is below the total)
 - Works in both static and API modes
 
 ### Exam mode

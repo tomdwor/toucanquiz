@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useSession } from '../context/SessionContext'
 import { calculateScore } from '../utils/scoring'
+import { rebuildSession } from '../utils/sessionBuilder'
 import { PageContainer } from '../components/layout/PageContainer'
 import { ReviewSummary } from '../components/review/ReviewSummary'
 import { ReviewFilter, type ReviewFilterType } from '../components/review/ReviewFilter'
@@ -41,6 +42,12 @@ export function ReviewPage() {
     navigate(`/quiz/${quizId}`)
   }
 
+  const handleRetrySame = () => {
+    if (!session) return
+    dispatch({ type: 'START_SESSION', payload: rebuildSession(session) })
+    navigate(`/quiz/${quizId}/session`)
+  }
+
   if (!session || !score) return null
 
   return (
@@ -61,6 +68,14 @@ export function ReviewPage() {
           >
             Retake quiz
           </button>
+          {session.questions.length < session.total_questions && (
+            <button
+              onClick={handleRetrySame}
+              className="rounded-xl border border-amber-600 bg-white px-5 py-2.5 font-semibold text-amber-700 shadow-sm hover:bg-amber-50 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:ring-offset-2"
+            >
+              Retry same questions
+            </button>
+          )}
           <Link
             to="/"
             onClick={() => dispatch({ type: 'RESET_SESSION' })}
