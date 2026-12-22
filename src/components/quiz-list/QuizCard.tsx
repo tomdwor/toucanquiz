@@ -3,12 +3,7 @@ import type { QuizSummary } from '../../types/quiz'
 import { TagBadge } from '../shared/TagBadge'
 import { RichContent } from '../shared/RichContent'
 import { langName } from '../../utils/langName'
-
-const fmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
-
-function formatDate(iso: string) {
-  return fmt.format(new Date(iso))
-}
+import { formatDate } from '../../utils/formatDate'
 
 interface QuizCardProps {
   quiz: QuizSummary
@@ -20,7 +15,7 @@ export function QuizCard({ quiz }: QuizCardProps) {
       to={`/quiz/${quiz.id}`}
       className="group block rounded-xl border border-l-4 border-gray-200 border-l-amber-400 bg-white p-5 shadow-sm transition-all hover:shadow-md focus:outline-none focus:ring-2 focus:ring-amber-500 focus:ring-offset-2"
     >
-      <div className="mb-2 flex items-start justify-between gap-3">
+      <div className="mb-2 flex flex-wrap items-start justify-between gap-x-3 gap-y-1 sm:flex-nowrap">
         <h2 className="text-lg font-semibold text-gray-900 group-hover:text-amber-700">
           {quiz.name}
         </h2>

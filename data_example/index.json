@@ -1,4 +1,41 @@
 {
+  "courses": [
+    {
+      "slug": "molecular-biology",
+      "name": "Molecular Biology",
+      "description": "From the **molecules of life** to advanced gene regulation: start with the basics, practise ordering key processes, then go deeper.",
+      "created_at": "2026-01-20T00:00:00Z",
+      "modified_at": null
+    },
+    {
+      "slug": "biologia-molekularna",
+      "name": "Biologia molekularna",
+      "description": "Od **cząsteczek życia** po zaawansowane zagadnienia: podstawy, kolejność procesów i materiał dla zaawansowanych.",
+      "created_at": "2026-01-21T00:00:00Z",
+      "modified_at": null
+    },
+    {
+      "slug": "biologia-basica",
+      "name": "Biología básica",
+      "description": "Un recorrido por la **biología**: de la célula a los ecosistemas.",
+      "created_at": "2025-04-01T00:00:00Z",
+      "modified_at": null
+    },
+    {
+      "slug": "programming-languages",
+      "name": "Programming Languages",
+      "description": "Learn the basics of three popular languages: **Python**, **C++** and **TypeScript**.",
+      "created_at": "2026-04-01T00:00:00Z",
+      "modified_at": null
+    },
+    {
+      "slug": "math-for-machine-learning",
+      "name": "Mathematics for Machine Learning",
+      "description": "The maths behind machine learning: **linear algebra**, **calculus** and **probability**.",
+      "created_at": "2025-01-10T00:00:00Z",
+      "modified_at": null
+    }
+  ],
   "quizzes": [
     {
       "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
@@ -39,6 +76,8 @@
       "question_count": 6,
       "created_at": "2024-03-20T00:00:00Z",
       "modified_at": "2026-01-15T00:00:00Z",
+      "course_slug": "molecular-biology",
+      "course_order": 1,
       "language": "en",
       "documents": ["dna-rna-overview.md"]
     },
@@ -95,6 +134,8 @@
       "question_count": 10,
       "created_at": "2024-06-20T00:00:00Z",
       "modified_at": "2025-01-08T00:00:00Z",
+      "course_slug": "math-for-machine-learning",
+      "course_order": 3,
       "language": "en",
       "documents": ["probability-distributions.md"]
     },
@@ -109,6 +150,8 @@
       "question_count": 10,
       "created_at": "2024-07-14T00:00:00Z",
       "modified_at": null,
+      "course_slug": "math-for-machine-learning",
+      "course_order": 1,
       "language": "en",
       "documents": ["vectors-and-matrices.md"]
     },
@@ -149,6 +192,8 @@
       "question_count": 8,
       "created_at": "2024-09-10T00:00:00Z",
       "modified_at": null,
+      "course_slug": "molecular-biology",
+      "course_order": 3,
       "language": "en"
     },
     {
@@ -175,6 +220,8 @@
       "question_count": 11,
       "created_at": "2024-11-18T00:00:00Z",
       "modified_at": "2026-01-15T00:00:00Z",
+      "course_slug": "math-for-machine-learning",
+      "course_order": 2,
       "language": "en",
       "documents": ["derivatives.md", "integrals.md"]
     },
@@ -216,6 +263,8 @@
       "question_count": 6,
       "created_at": "2025-03-20T00:00:00Z",
       "modified_at": "2026-01-15T00:00:00Z",
+      "course_slug": "biologia-molekularna",
+      "course_order": 1,
       "language": "pl"
     },
     {
@@ -229,6 +278,8 @@
       "question_count": 8,
       "created_at": "2025-03-21T00:00:00Z",
       "modified_at": null,
+      "course_slug": "biologia-molekularna",
+      "course_order": 3,
       "language": "pl"
     },
     {
@@ -268,6 +319,8 @@
       "question_count": 10,
       "created_at": "2026-01-15T00:00:00Z",
       "modified_at": null,
+      "course_slug": "molecular-biology",
+      "course_order": 2,
       "language": "en"
     },
     {
@@ -281,6 +334,8 @@
       "question_count": 10,
       "created_at": "2026-01-15T00:00:00Z",
       "modified_at": null,
+      "course_slug": "biologia-molekularna",
+      "course_order": 2,
       "language": "pl"
     },
     {
@@ -294,6 +349,8 @@
       "question_count": 6,
       "created_at": "2025-03-24T00:00:00Z",
       "modified_at": null,
+      "course_slug": "biologia-basica",
+      "course_order": 1,
       "language": "es"
     },
     {
@@ -307,6 +364,8 @@
       "question_count": 6,
       "created_at": "2025-03-25T00:00:00Z",
       "modified_at": null,
+      "course_slug": "biologia-basica",
+      "course_order": 3,
       "language": "es"
     },
     {
@@ -320,6 +379,8 @@
       "question_count": 6,
       "created_at": "2025-03-26T00:00:00Z",
       "modified_at": null,
+      "course_slug": "biologia-basica",
+      "course_order": 4,
       "language": "es"
     },
     {
@@ -333,6 +394,8 @@
       "question_count": 6,
       "created_at": "2025-03-27T00:00:00Z",
       "modified_at": null,
+      "course_slug": "biologia-basica",
+      "course_order": 2,
       "language": "es"
     },
     {
@@ -346,6 +409,8 @@
       "question_count": 6,
       "created_at": "2025-03-28T00:00:00Z",
       "modified_at": null,
+      "course_slug": "biologia-basica",
+      "course_order": 5,
       "language": "es"
     },
     {
@@ -386,6 +451,8 @@
       "question_count": 6,
       "created_at": "2026-03-30T00:00:00Z",
       "modified_at": null,
+      "course_slug": "programming-languages",
+      "course_order": 1,
       "language": "en",
       "documents": ["python-syntax-guide.md"]
     },
@@ -400,6 +467,8 @@
       "question_count": 6,
       "created_at": "2026-03-30T00:00:00Z",
       "modified_at": null,
+      "course_slug": "programming-languages",
+      "course_order": 2,
       "language": "en",
       "documents": ["cpp-fundamentals.md"]
     },
@@ -414,6 +483,8 @@
       "question_count": 6,
       "created_at": "2026-03-30T00:00:00Z",
       "modified_at": null,
+      "course_slug": "programming-languages",
+      "course_order": 3,
       "language": "en",
       "documents": ["typescript-type-system.md"]
     },

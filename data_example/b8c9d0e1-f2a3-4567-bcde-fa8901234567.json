@@ -303,6 +303,8 @@
   ],
   "created_at": "2024-07-14T00:00:00Z",
   "modified_at": null,
+  "course_slug": "math-for-machine-learning",
+  "course_order": 1,
   "language": "en",
   "documents": [
     "vectors-and-matrices.md"

@@ -241,5 +241,7 @@
   ],
   "created_at": "2024-09-10T00:00:00Z",
   "modified_at": null,
+  "course_slug": "molecular-biology",
+  "course_order": 3,
   "language": "en"
 }

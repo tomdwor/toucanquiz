@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import type { Course } from '../types/course'
 import type { QuizSummary } from '../types/quiz'
 import { useDataService } from '../context/ServiceContext'
 import { useConfig } from '../context/ConfigContext'
@@ -9,6 +10,7 @@ import { QuizSort, type SortDir, type SortField } from '../components/quiz-list/
 import { Pagination } from '../components/quiz-list/Pagination'
 import { LoadingSpinner } from '../components/shared/LoadingSpinner'
 import { ErrorMessage } from '../components/shared/ErrorMessage'
+import { sortCoursesByNewest } from '../utils/courses'
 
 export function HomePage() {
   const service = useDataService()
@@ -16,11 +18,13 @@ export function HomePage() {
   const perPage = config.quizzes_per_page ?? 10
 
   const [quizzes, setQuizzes] = useState<QuizSummary[]>([])
+  const [courses, setCourses] = useState<Course[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
 
   // Filter state
   const [nameQuery, setNameQuery] = useState('')
+  const [showCourseQuizzes, setShowCourseQuizzes] = useState(true)
   const [selectedTags, setSelectedTags] = useState<string[]>([])
   const [selectedLanguages, setSelectedLanguages] = useState<string[]>([])
 
@@ -44,15 +48,27 @@ export function HomePage() {
         setError(err instanceof Error ? err.message : 'Failed to load quizzes')
         setLoading(false)
       })
+    // Courses are optional here: the quiz list must work even if they fail to load
+    service
+      .listCourses()
+      .then((data) => setCourses(sortCoursesByNewest(data)))
+      .catch(() => setCourses([]))
   }
 
   useEffect(() => { load() }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Collect all unique tags
-  const allTags = useMemo(
-    () => Array.from(new Set(quizzes.flatMap((q) => q.tags))).sort(),
-    [quizzes]
-  )
+  // Collect all unique tags, most used first
+  const allTags = useMemo(() => {
+    const counts = new Map<string, number>()
+    for (const tag of quizzes.flatMap((q) => q.tags)) {
+      counts.set(tag, (counts.get(tag) ?? 0) + 1)
+    }
+    return Array.from(counts)
+      .sort(([a, aCount], [b, bCount]) => bCount - aCount || a.localeCompare(b))
+      .map(([tag]) => tag)
+  }, [quizzes])
+
+  const hasCourseQuizzes = useMemo(() => quizzes.some((q) => q.course_slug), [quizzes])
 
   // Collect all unique languages
   const allLanguages = useMemo(
@@ -67,6 +83,10 @@ export function HomePage() {
     if (nameQuery.trim()) {
       const q = nameQuery.trim().toLowerCase()
       list = list.filter((quiz) => quiz.name.toLowerCase().includes(q))
+    }
+
+    if (!showCourseQuizzes) {
+      list = list.filter((quiz) => !quiz.course_slug)
     }
 
     if (selectedTags.length > 0) {
@@ -90,10 +110,10 @@ export function HomePage() {
       }
       return sortDir === 'asc' ? cmp : -cmp
     })
-  }, [quizzes, nameQuery, selectedTags, selectedLanguages, sortField, sortDir])
+  }, [quizzes, nameQuery, showCourseQuizzes, selectedTags, selectedLanguages, sortField, sortDir])
 
   // Reset to page 1 when filters/sort change
-  useEffect(() => { setPage(1) }, [nameQuery, selectedTags, selectedLanguages, sortField, sortDir])
+  useEffect(() => { setPage(1) }, [nameQuery, showCourseQuizzes, selectedTags, selectedLanguages, sortField, sortDir])
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / perPage))
   const paginated = filtered.slice((page - 1) * perPage, page * perPage)
@@ -122,6 +142,10 @@ export function HomePage() {
             <QuizFilter
               nameQuery={nameQuery}
               onNameChange={setNameQuery}
+              courses={courses}
+              hasCourseQuizzes={hasCourseQuizzes}
+              showCourseQuizzes={showCourseQuizzes}
+              onShowCourseQuizzesChange={setShowCourseQuizzes}
               allTags={allTags}
               selectedTags={selectedTags}
               onTagToggle={toggleTag}

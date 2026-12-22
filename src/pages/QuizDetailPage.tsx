@@ -64,10 +64,18 @@ export function QuizDetailPage() {
 
   return (
     <PageContainer>
-      <div className="mb-4">
+      <div className="mb-4 flex flex-wrap gap-x-4 gap-y-1">
         <Link to="/" className="text-sm text-amber-600 hover:underline">
           ← Back to quizzes
         </Link>
+        {quiz?.course_slug && (
+          <Link
+            to={`/courses/${encodeURIComponent(quiz.course_slug)}`}
+            className="text-sm text-amber-600 hover:underline"
+          >
+            View course
+          </Link>
+        )}
       </div>
 
       {loading && <LoadingSpinner message="Loading quiz..." />}

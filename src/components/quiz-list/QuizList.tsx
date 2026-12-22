@@ -15,7 +15,7 @@ export function QuizList({ quizzes }: QuizListProps) {
   }
 
   return (
-    <div className="grid gap-4 sm:grid-cols-1 md:grid-cols-2">
+    <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
       {quizzes.map((quiz) => (
         <QuizCard key={quiz.id} quiz={quiz} />
       ))}

@@ -59,9 +59,18 @@ Then add your own quiz JSON files.
 The home page shows all quizzes with search, filtering, and sorting:
 
 - **Name search** — filters by quiz title (case-insensitive substring match)
-- **Tags** — click one or more tag badges to filter; all selected tags must be present (AND logic)
+- **Courses** — links to the 10 newest courses, plus "All courses". Uncheck "Display course quizzes" to list only independent quizzes
+- **Tags** — click one or more tag badges to filter; all selected tags must be present (AND logic). The 16 most used tags are shown until the box is expanded
 - **Language** — click one or more language badges to filter; shows quizzes matching any selected language (OR logic). Language names are displayed in English (e.g. Polish, Spanish)
 - **Sort** — sort by Date created, Date modified, or Name; toggle ascending/descending
+
+---
+
+## Courses
+
+Quizzes can optionally be grouped into courses. A quiz belongs to at most one course; a quiz without a course is independent. The Courses page (`/courses`) lists all courses, newest first, and each course page (`/courses/{slug}`) lists its quizzes in their defined order.
+
+To create a course, add it to `courses` in `index.json`, then set `course_slug` and `course_order` on its quizzes, both in `index.json` and in each `{uuid}.json` file.
 
 ---
 
@@ -69,10 +78,19 @@ The home page shows all quizzes with search, filtering, and sorting:
 
 ### `public/data/index.json`
 
-List of quiz summaries (used for the home page):
+List of quiz summaries and courses (`courses` is optional):
 
 ```json
 {
+  "courses": [
+    {
+      "slug": "course-slug",
+      "name": "Course Name",
+      "description": "Optional **Markdown** description",
+      "created_at": "2024-01-01T00:00:00Z",
+      "modified_at": null
+    }
+  ],
   "quizzes": [
     {
       "id": "uuid",
@@ -86,7 +104,9 @@ List of quiz summaries (used for the home page):
       "language": "en",
       "created_at": "2024-01-01T00:00:00Z",
       "modified_at": null,
-      "documents": ["intro.md", "advanced-topics.md"]
+      "documents": ["intro.md", "advanced-topics.md"],
+      "course_slug": "course-slug",
+      "course_order": 1
     }
   ]
 }
@@ -109,6 +129,8 @@ Full quiz file:
   "created_at": "2024-01-01T00:00:00Z",
   "modified_at": null,
   "documents": ["intro.md", "advanced-topics.md"],
+  "course_slug": "course-slug",
+  "course_order": 1,
   "questions": [
     {
       "id": "uuid",
@@ -137,6 +159,9 @@ Full quiz file:
 | `created_at` | ISO 8601 string | Creation timestamp |
 | `modified_at` | ISO 8601 string \| `null` | Last modification timestamp, or `null` if never modified |
 | `documents` | `string[]` \| omitted | Optional list of document filenames (see [Documents](#documents)) |
+| `course_slug` | `string` \| `null` \| omitted | Slug of the course the quiz belongs to; omit for an independent quiz |
+| `course_order` | `number` \| `null` \| omitted | Position within the course, ascending; quizzes without it go last |
+| `course.slug` | `string` | Unique, URL-safe course identifier, e.g. `"molecular-biology"` |
 | `question.type` | `"single_choice"` \| `"multiple_choice"` \| `"text"` \| `"open"` \| `"sort"` | Answer type |
 | `question.explanation` | `string` | Shown after answering in practice mode (supports rich content) |
 | `choice.order` | `number` | For `sort` questions only — 1-based integer indicating the correct position of this item |
@@ -259,6 +284,24 @@ Returns list of quiz summaries.
     "question_limit": null,
     "question_count": 10,
     "language": "en",
+    "created_at": "2024-01-01T00:00:00Z",
+    "modified_at": null
+  }
+]
+```
+
+Quizzes in a course also include `course_slug` and `course_order`.
+
+#### `GET /courses`
+Returns list of courses. Quizzes are matched to a course through `course_slug` in `GET /quizzes`.
+
+**Response:** `Course[]`
+```json
+[
+  {
+    "slug": "course-slug",
+    "name": "Course Name",
+    "description": "...",
     "created_at": "2024-01-01T00:00:00Z",
     "modified_at": null
   }

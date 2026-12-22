@@ -1,14 +1,16 @@
 import type { IDataService } from './DataService'
+import type { Course } from '../types/course'
 import type { Quiz, QuizSummary } from '../types/quiz'
 import type { QuizSession } from '../types/session'
 import type { ExamResult } from '../types/api'
 
 interface IndexJson {
   quizzes: QuizSummary[]
+  courses?: Course[]
 }
 
 export class StaticDataService implements IDataService {
-  async listQuizzes(): Promise<QuizSummary[]> {
+  private async loadIndex(): Promise<IndexJson> {
     const res = await fetch('/data/index.json')
     if (!res.ok) {
       throw new Error(
@@ -16,8 +18,15 @@ export class StaticDataService implements IDataService {
           `(Tip: copy the data_example/ folder to data/)`
       )
     }
-    const data = (await res.json()) as IndexJson
-    return data.quizzes
+    return (await res.json()) as IndexJson
+  }
+
+  async listQuizzes(): Promise<QuizSummary[]> {
+    return (await this.loadIndex()).quizzes
+  }
+
+  async listCourses(): Promise<Course[]> {
+    return (await this.loadIndex()).courses ?? []
   }
 
   async getQuiz(quizId: string): Promise<Quiz> {

@@ -29,7 +29,7 @@ The active mode determines which `IDataService` implementation is used. The fact
 
 ### Service layer (strategy pattern)
 
-`src/services/DataService.ts` defines `IDataService` with `listQuizzes()`, `getQuiz()`, `submitExamSession()`. Two implementations: `StaticDataService` (fetches `/data/*.json`) and `ApiDataService` (fetches `{backend_url}/api/v1/...`). Provided to all components via `ServiceContext`.
+`src/services/DataService.ts` defines `IDataService` with `listQuizzes()`, `listCourses()`, `getQuiz()`, `submitExamSession()`. Two implementations: `StaticDataService` (fetches `/data/*.json`) and `ApiDataService` (fetches `{backend_url}/api/v1/...`). Provided to all components via `ServiceContext`.
 
 ### Quiz session state
 
@@ -53,7 +53,7 @@ Images, Mermaid diagrams and SMILES structures open in a full-screen viewer on c
 
 ### Data file location
 
-Quiz data lives in `public/data/` (gitignored). `public/data/index.json` contains `QuizSummary[]`; each quiz is a separate `public/data/{uuid}.json` file.
+Quiz data lives in `public/data/` (gitignored). `public/data/index.json` contains `quizzes` (`QuizSummary[]`) and optional `courses` (`Course[]`); each quiz is a separate `public/data/{uuid}.json` file.
 
 ### Naming conventions
 
@@ -61,5 +61,7 @@ Quiz data lives in `public/data/` (gitignored). `public/data/index.json` contain
 - `choices` — answer options within a question
 - `explanation` — note shown after answering (practice mode only)
 - `language` — BCP 47 language code on quiz/summary (`"en"`, `"pl"`, `"es"`, etc.)
+- `course_slug` — optional on quiz/summary; slug of the single course it belongs to (absent = independent quiz)
+- `course_order` — position of a quiz within its course, ascending
 - `created_at` / `modified_at` — ISO 8601 timestamps on quiz/summary
 - Question types: `text` | `single_choice` | `multiple_choice` | `open`

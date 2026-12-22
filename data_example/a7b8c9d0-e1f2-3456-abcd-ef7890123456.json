@@ -294,6 +294,8 @@
   ],
   "created_at": "2024-06-20T00:00:00Z",
   "modified_at": "2025-01-08T00:00:00Z",
+  "course_slug": "math-for-machine-learning",
+  "course_order": 3,
   "language": "en",
   "documents": [
     "probability-distributions.md"

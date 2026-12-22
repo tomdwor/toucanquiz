@@ -1,4 +1,5 @@
 import type { IDataService } from './DataService'
+import type { Course } from '../types/course'
 import type { Quiz, QuizSummary } from '../types/quiz'
 import type { QuizSession, SessionAnswer } from '../types/session'
 import type { ExamResult } from '../types/api'
@@ -61,6 +62,10 @@ export class ApiDataService implements IDataService {
 
   listQuizzes(): Promise<QuizSummary[]> {
     return this.request<QuizSummary[]>('/quizzes')
+  }
+
+  listCourses(): Promise<Course[]> {
+    return this.request<Course[]>('/courses')
   }
 
   getQuiz(quizId: string): Promise<Quiz> {

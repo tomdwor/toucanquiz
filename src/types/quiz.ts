@@ -30,6 +30,10 @@ export interface Quiz {
   modified_at: string | null
   language: string
   documents?: string[]
+  /** Slug of the course this quiz belongs to; absent or null for an independent quiz */
+  course_slug?: string | null
+  /** Position within the course (ascending) */
+  course_order?: number | null
 }
 
 export interface QuizSummary {
@@ -45,4 +49,8 @@ export interface QuizSummary {
   modified_at: string | null
   language: string
   documents?: string[]
+  /** Slug of the course this quiz belongs to; absent or null for an independent quiz */
+  course_slug?: string | null
+  /** Position within the course (ascending) */
+  course_order?: number | null
 }
