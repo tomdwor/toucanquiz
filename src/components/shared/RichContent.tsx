@@ -63,7 +63,7 @@ function ContentImage({ src, alt = '', title }: React.ImgHTMLAttributes<HTMLImag
   return (
     <Zoomable
       label={alt || 'Image'}
-      className="inline-block max-w-full"
+      className="mx-auto my-3 block w-fit max-w-full"
       renderFull={(actualSize) => (
         <img
           src={src}
